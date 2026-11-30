@@ -1,5 +1,5 @@
 import type { Answer, WordPair } from '../weeks/types';
-import { display } from './answers';
+import { display, toList } from './answers';
 
 export type Random = () => number;
 export type Lang = 'es' | 'sv';
@@ -23,7 +23,10 @@ interface BaseQuestion extends Variant {
   id: string;
   /** Det eleven ska översätta */
   prompt: string;
+  /** Det som visas som rätt svar */
   answer: Answer;
+  /** Alla svar som ger full poäng */
+  accepted: string[];
   note?: string;
 }
 
@@ -70,11 +73,13 @@ export function buildQuestions(words: readonly WordPair[], random: Random = Math
 
   return shuffle(words, random).map((word, index): Question => {
     const variant = variants[index];
+    const accepted = [...toList(word[variant.to]), ...(word.accept?.[variant.to] ?? [])];
     const base = {
       id: `${index}-${display(word.es)}`,
       from: variant.from,
       to: variant.to,
       prompt: display(word[variant.from]),
+      accepted,
       note: word.note,
     };
 
@@ -83,10 +88,12 @@ export function buildQuestions(words: readonly WordPair[], random: Random = Math
     }
 
     const correct = display(word[variant.to]);
+    // Inget annat alternativ får också vara rätt, t.ex. "un" när rätt svar är "una".
+    const isAlsoCorrect = (option: string) => toList(option.split(', ')).some((part) => accepted.includes(part));
     const distractors = shuffle(
-      allDisplays[variant.to].filter((option) => option !== correct),
+      allDisplays[variant.to].filter((option) => option !== correct && !isAlsoCorrect(option)),
       random,
     ).slice(0, OPTION_COUNT - 1);
-    return { ...base, kind: 'choice', answer: correct, options: shuffle([correct, ...distractors], random) };
+    return { ...base, kind: 'choice', answer: correct, accepted: [correct], options: shuffle([correct, ...distractors], random) };
   });
 }
