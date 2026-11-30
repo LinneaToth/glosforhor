@@ -17,10 +17,39 @@ npm run build   # bygger till dist/
 src/
   styles/tokens.css     Design-tokens: primitiver + semantiska färger (ljust/mörkt läge)
   styles/global.css     Bas-stilar och typsnitt
-  components/ui/        Återanvändbara UI-komponenter (Button, Card, TextField, ProgressBar)
+  components/ui/        Återanvändbara UI-komponenter (Button, Card, TextField, ProgressBar, OptionButton, Feedback)
   components/layout/    Sidlayout (AppShell)
+  features/quiz/        Förhöret: frågebygge, rättning, useQuiz-hook och skärmar
+  features/weeks/       Datatyper och inläsning av veckor
+  data/weeks/           En JSON-fil per vecka: <år>-v<vecka>.json
   lib/                  Små hjälpfunktioner
 ```
+
+## Veckans glosor
+
+Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan visas automatiskt.
+
+```json
+{
+  "year": 2026,
+  "week": 50,
+  "words": [
+    { "es": "la playa", "sv": "stranden" },
+    { "es": "una", "sv": ["en", "ett"] },
+    { "es": "tiene", "sv": "han är", "note": "Förklaring som visas efter svaret" }
+  ]
+}
+```
+
+`es`/`sv` kan vara en sträng eller en lista med godtagbara svar.
+
+## Förhör och rättning
+
+Varannan fråga är flerval (spanska → svenska) och varannan skrivs (svenska → spanska), i slumpad ordning.
+
+- Exakt rätt ger 1 poäng. Versaler och extra mellanslag räknas inte.
+- Saknas bara accenter eller tecken (á, ñ, ¿, komma) ger det ½ poäng, och appen visar rätt stavning.
+- Annars 0 poäng.
 
 **Tokens:** Komponenter använder bara semantiska tokens (`--color-primary`, `--space-4` …), aldrig råa färgvärden. Paletten kommer från nordisk vinterskog: gran, snö, björknäver, frost, lingon och lyktsken. Alla text- och bakgrundspar klarar WCAG AA.
 

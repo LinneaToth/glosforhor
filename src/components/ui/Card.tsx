@@ -1,9 +1,9 @@
-import type { HTMLAttributes } from 'react';
+import type { ComponentPropsWithRef } from 'react';
 import { cx } from '../../lib/cx';
 import styles from './Card.module.css';
 
-export interface CardProps extends HTMLAttributes<HTMLElement> {
-  as?: 'section' | 'article' | 'div';
+export interface CardProps extends ComponentPropsWithRef<'section'> {
+  as?: 'section' | 'article';
 }
 
 export function Card({ as: Tag = 'section', className, ...rest }: CardProps) {
