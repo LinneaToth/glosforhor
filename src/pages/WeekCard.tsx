@@ -20,7 +20,7 @@ export function WeekCard({ week, headingLevel: Heading = 'h2', cta = 'Starta fö
         <Heading className={styles.weekTitle}>{title}</Heading>
         {week.testDate && (
           <p className={styles.testDate}>
-            Förhör <time dateTime={week.testDate}>{formatTestDate(week.testDate)}</time>
+           Glosorna är till <time dateTime={week.testDate}>{formatTestDate(week.testDate)}</time>
           </p>
         )}
         <p className={styles.meta}>{week.words.length} glosor</p>
