@@ -20,14 +20,16 @@ src/
   components/ui/        Återanvändbara UI-komponenter (Button, Card, TextField, ProgressBar, OptionButton, Feedback)
   components/layout/    Sidlayout (AppShell)
   features/quiz/        Förhöret: frågebygge, rättning, useQuiz-hook och skärmar
-  features/weeks/       Datatyper och inläsning av veckor
+  features/weeks/       Datatyper, inläsning av veckor och ISO-veckodatum
+  pages/                Sidor: startsida, arkiv, förhör, 404
+  lib/router.ts         Minimal hash-router (GitHub Pages saknar SPA-omskrivningar)
   data/weeks/           En JSON-fil per vecka: <år>-v<vecka>.json
   lib/                  Små hjälpfunktioner
 ```
 
 ## Veckans glosor
 
-Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan visas automatiskt.
+Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan visas på startsidan och alla veckor listas i arkivet (`#/arkiv`). Varje vecka har en egen adress, t.ex. `#/vecka/2026-v50`.
 
 ```json
 {
