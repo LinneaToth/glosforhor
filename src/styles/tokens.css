@@ -1,0 +1,155 @@
+/*
+ * Design-tokens: Nordisk vinterskog.
+ *
+ * Två lager:
+ *  1. Primitiver (--palette-*, --font-*, --space-* ...) – råvärden, används ALDRIG direkt i komponenter.
+ *  2. Semantiska tokens (--color-*) – det komponenter använder. Mörkt läge byter bara dessa.
+ *
+ * Alla text/bakgrund-par uppfyller WCAG 2.2 AA (≥ 4.5:1), kanter och fokusring ≥ 3:1.
+ */
+
+:root {
+  /* ---------- Primitiver: färg ---------- */
+  /* Gran */
+  --palette-spruce-950: #0f1a17;
+  --palette-spruce-900: #18261f;
+  --palette-spruce-800: #173a2a;
+  --palette-spruce-700: #1f4636;
+  --palette-spruce-600: #2a5a45;
+  --palette-spruce-300: #8cc4a6;
+  --palette-spruce-200: #bfe3cd;
+  --palette-spruce-100: #dcebe2;
+
+  /* Snö och björknäver */
+  --palette-snow-0: #ffffff;
+  --palette-snow-50: #f3f6f5;
+  --palette-snow-100: #e6eeeb;
+  --palette-bark-300: #a9b8b3;
+  --palette-bark-500: #7d8a86;
+  --palette-bark-550: #6f827c;
+  --palette-bark-600: #4f5b58;
+  --palette-bark-900: #1b2422;
+
+  /* Frost (blå skymning) */
+  --palette-frost-700: #1f5677;
+  --palette-frost-300: #9fcbe6;
+  --palette-frost-100: #dcebf4;
+
+  /* Lingon (fel) */
+  --palette-lingon-900: #4a1720;
+  --palette-lingon-700: #8c1c2b;
+  --palette-lingon-200: #f6c4cb;
+  --palette-lingon-100: #f9e1e4;
+
+  /* Lyktsken (nästan rätt) */
+  --palette-lantern-900: #43320a;
+  --palette-lantern-700: #7a4f00;
+  --palette-lantern-200: #f5d999;
+  --palette-lantern-100: #fbefd2;
+
+  /* ---------- Primitiver: typografi ---------- */
+  --font-family-base: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+
+  /* ---------- Primitiver: avstånd, form, rörelse ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --border-width: 2px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --press-depth: 4px;
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --layout-max-width: 40rem;
+  --tap-target-min: 2.75rem; /* 44px, WCAG 2.5.5 */
+
+  /* ---------- Semantiska tokens: ljust läge ---------- */
+  color-scheme: light;
+  --color-bg: var(--palette-snow-50);
+  --color-surface: var(--palette-snow-0);
+  --color-text: var(--palette-bark-900);
+  --color-text-muted: var(--palette-bark-600);
+  --color-border: var(--palette-bark-500);
+  --color-border-subtle: var(--palette-snow-100);
+
+  --color-primary: var(--palette-spruce-600);
+  --color-primary-hover: var(--palette-spruce-700);
+  --color-primary-shadow: var(--palette-spruce-800);
+  --color-on-primary: var(--palette-snow-0);
+
+  --color-accent: var(--palette-frost-700);
+  --color-accent-subtle: var(--palette-frost-100);
+  --color-focus: var(--palette-frost-700);
+
+  --color-success: var(--palette-spruce-700);
+  --color-success-bg: var(--palette-spruce-100);
+  --color-danger: var(--palette-lingon-700);
+  --color-danger-bg: var(--palette-lingon-100);
+  --color-warning: var(--palette-lantern-700);
+  --color-warning-bg: var(--palette-lantern-100);
+
+  --color-progress-track: var(--palette-snow-100);
+  --color-progress-fill: var(--palette-spruce-600);
+}
+
+/* ---------- Semantiska tokens: mörkt läge (vinternatt) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: var(--palette-spruce-950);
+    --color-surface: var(--palette-spruce-900);
+    --color-text: var(--palette-snow-100);
+    --color-text-muted: var(--palette-bark-300);
+    --color-border: var(--palette-bark-550);
+    --color-border-subtle: var(--palette-spruce-800);
+
+    --color-primary: var(--palette-spruce-300);
+    --color-primary-hover: var(--palette-spruce-200);
+    --color-primary-shadow: var(--palette-spruce-700);
+    --color-on-primary: var(--palette-spruce-950);
+
+    --color-accent: var(--palette-frost-300);
+    --color-accent-subtle: var(--palette-spruce-800);
+    --color-focus: var(--palette-frost-300);
+
+    --color-success: var(--palette-spruce-200);
+    --color-success-bg: var(--palette-spruce-800);
+    --color-danger: var(--palette-lingon-200);
+    --color-danger-bg: var(--palette-lingon-900);
+    --color-warning: var(--palette-lantern-200);
+    --color-warning-bg: var(--palette-lantern-900);
+
+    --color-progress-track: var(--palette-spruce-800);
+    --color-progress-fill: var(--palette-spruce-300);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}
