@@ -4,6 +4,8 @@ Glosförhör i Duolingo-stil för grundskolan (spanska → svenska). En ren fron
 
 ## Kom igång
 
+Kräver Node.js 24 eller senare (CI använder Node 26 LTS, se `.nvmrc`).
+
 ```sh
 npm install
 npm run dev     # utvecklingsserver
