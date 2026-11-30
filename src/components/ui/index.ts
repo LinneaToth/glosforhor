@@ -1,4 +1,4 @@
-export { Button, type ButtonProps, type ButtonVariant } from './Button';
+export { Button, ButtonLink, type ButtonLinkProps, type ButtonProps, type ButtonVariant } from './Button';
 export { Card, type CardProps } from './Card';
 export { Feedback, type FeedbackProps, type FeedbackTone } from './Feedback';
 export { OptionButton, type OptionButtonProps, type OptionState } from './OptionButton';
