@@ -22,3 +22,8 @@
 .meta {
   color: var(--color-text-muted);
 }
+
+.testDate {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+}

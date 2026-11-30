@@ -19,5 +19,7 @@ export interface Week {
   year: number;
   /** ISO-veckonummer */
   week: number;
+  /** Datum för förhöret i skolan, ÅÅÅÅ-MM-DD */
+  testDate?: string;
   words: WordPair[];
 }
