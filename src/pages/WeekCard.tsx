@@ -1,6 +1,6 @@
 import { ButtonLink, Card } from '../components/ui';
 import { paths } from '../lib/router';
-import { formatWeekRange } from '../features/weeks/isoWeek';
+import { formatTestDate } from '../features/weeks/testDate';
 import type { Week } from '../features/weeks/types';
 import { weekId } from '../features/weeks/weeks';
 import { weekTitle } from '../features/weeks/weekTitle';
@@ -18,9 +18,12 @@ export function WeekCard({ week, headingLevel: Heading = 'h2', cta = 'Starta fö
     <Card as="article" className={styles.weekCard}>
       <div>
         <Heading className={styles.weekTitle}>{title}</Heading>
-        <p className={styles.meta}>
-          {formatWeekRange(week.year, week.week)} {week.year} · {week.words.length} glosor
-        </p>
+        {week.testDate && (
+          <p className={styles.testDate}>
+            Förhör <time dateTime={week.testDate}>{formatTestDate(week.testDate)}</time>
+          </p>
+        )}
+        <p className={styles.meta}>{week.words.length} glosor</p>
       </div>
       <ButtonLink href={paths.quiz(weekId(week))} fullWidth aria-label={`${cta}: ${title}`}>
         {cta}

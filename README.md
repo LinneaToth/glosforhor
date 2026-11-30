@@ -22,7 +22,7 @@ src/
   components/ui/        Återanvändbara UI-komponenter (Button, Card, TextField, ProgressBar, OptionButton, Feedback)
   components/layout/    Sidlayout (AppShell)
   features/quiz/        Förhöret: frågebygge, rättning, useQuiz-hook och skärmar
-  features/weeks/       Datatyper, inläsning av veckor och ISO-veckodatum
+  features/weeks/       Datatyper, inläsning av veckor och förhörsdatum
   pages/                Sidor: startsida, arkiv, förhör, 404
   lib/router.ts         Minimal hash-router (GitHub Pages saknar SPA-omskrivningar)
   data/weeks/           En JSON-fil per vecka: <år>-v<vecka>.json
@@ -37,6 +37,7 @@ Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan
 {
   "year": 2026,
   "week": 50,
+  "testDate": "2026-12-10",
   "words": [
     { "es": "la playa", "sv": "stranden" },
     { "es": "una", "sv": ["en", "ett"], "accept": { "es": ["uno", "un"] } },
@@ -46,6 +47,7 @@ Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan
 ```
 
 `es`/`sv` kan vara en sträng eller en lista. Alla värden visas, och vilket som helst godtas.
+`testDate` (valfritt) är dagen för förhöret i skolan. Den visas på startsidan och i arkivet.
 `accept` listar fler svar som ger full poäng i skrivfrågor men inte visas (t.ex. uno och un för una). De blir aldrig egna flervalsalternativ, så ett flerval har alltid exakt ett rätt svar.
 
 ## Förhör och rättning
