@@ -60,3 +60,36 @@ describe('buildQuestions', () => {
     expect(new Set(runs).size).toBeGreaterThan(1);
   });
 });
+
+describe('alternativa svar', () => {
+  const article: WordPair[] = [
+    { es: 'una', sv: ['en', 'ett'], accept: { es: ['uno', 'un'] } },
+    { es: 'un', sv: 'en (maskulin)' },
+    { es: 'que', sv: 'som' },
+    { es: 'hermano', sv: 'bror' },
+    { es: 'Suecia', sv: 'Sverige' },
+  ];
+
+  it('godtar alla alternativ i skrivfrågor', () => {
+    for (let run = 0; run < 40; run++) {
+      const q = buildQuestions(article).find((x) => x.kind === 'typed' && x.to === 'es' && x.prompt === 'en, ett');
+      if (q) {
+        expect(q.accepted).toEqual(['una', 'uno', 'un']);
+        expect(q.answer).toBe('una');
+        return;
+      }
+    }
+    throw new Error('Frågan skapades aldrig');
+  });
+
+  it('flerval innehåller aldrig två rätta svar', () => {
+    for (let run = 0; run < 40; run++) {
+      for (const q of buildQuestions(article)) {
+        if (q.kind === 'choice' && q.to === 'es' && q.prompt === 'en, ett') {
+          expect(q.options).not.toContain('un');
+          expect(q.options).toContain('una');
+        }
+      }
+    }
+  });
+});

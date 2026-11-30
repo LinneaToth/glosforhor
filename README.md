@@ -37,13 +37,14 @@ Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan
   "week": 50,
   "words": [
     { "es": "la playa", "sv": "stranden" },
-    { "es": "una", "sv": ["en", "ett"] },
+    { "es": "una", "sv": ["en", "ett"], "accept": { "es": ["uno", "un"] } },
     { "es": "tiene", "sv": "han är", "note": "Förklaring som visas efter svaret" }
   ]
 }
 ```
 
-`es`/`sv` kan vara en sträng eller en lista med godtagbara svar.
+`es`/`sv` kan vara en sträng eller en lista. Alla värden visas, och vilket som helst godtas.
+`accept` listar fler svar som ger full poäng i skrivfrågor men inte visas (t.ex. uno och un för una). De blir aldrig egna flervalsalternativ, så ett flerval har alltid exakt ett rätt svar.
 
 ## Förhör och rättning
 

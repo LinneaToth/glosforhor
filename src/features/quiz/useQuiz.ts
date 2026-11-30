@@ -33,7 +33,7 @@ function reducer(state: State, action: Action): State {
           ? action.given === question.answer
             ? { verdict: 'correct' as const, points: POINTS.correct }
             : { verdict: 'wrong' as const, points: POINTS.wrong }
-          : grade(action.given, question.answer);
+          : grade(action.given, question.accepted);
       return { ...state, pending: { question, given: action.given, grade: result } };
     }
     case 'next':

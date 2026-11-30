@@ -43,7 +43,14 @@
       "sv": [
         "en",
         "ett"
-      ]
+      ],
+      "accept": {
+        "es": [
+          "uno",
+          "un"
+        ]
+      },
+      "note": "Una står före feminina ord (una hermana). Un står före maskulina ord (un amigo). Uno används när det står ensamt eller är räkneordet ett."
     },
     {
       "es": "hermana",

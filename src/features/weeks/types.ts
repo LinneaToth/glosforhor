@@ -8,6 +8,11 @@ export interface WordPair {
   sv: Answer;
   /** Valfri förklaring, t.ex. när boken använder en ovanlig betydelse. */
   note?: string;
+  /**
+   * Fler svar som också ger full poäng när eleven skriver, men som inte visas
+   * som "rätt svar" och aldrig blir egna flervalsalternativ. Ex: una → uno, un.
+   */
+  accept?: Partial<Record<'es' | 'sv', string[]>>;
 }
 
 export interface Week {
