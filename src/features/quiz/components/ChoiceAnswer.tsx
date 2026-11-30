@@ -25,7 +25,7 @@ export function ChoiceAnswer({ question, pending, onAnswer }: Props) {
             state={optionState(option, question, pending)}
             disabled={pending !== null}
             onClick={() => onAnswer(option)}
-            lang="sv"
+            lang={question.to}
           >
             {option}
           </OptionButton>

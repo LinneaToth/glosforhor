@@ -44,9 +44,9 @@ export function ResultScreen({ title, answers, score, onRestart }: Props) {
           <ul className={styles.review}>
             {toPractise.map(({ question, given, grade }) => (
               <li key={question.id}>
-                <span lang={question.promptLang}>{question.prompt}</span>
+                <span lang={question.from}>{question.prompt}</span>
                 {' = '}
-                <strong lang={question.promptLang === 'es' ? 'sv' : 'es'}>{display(question.answer)}</strong>
+                <strong lang={question.to}>{display(question.answer)}</strong>
                 <span className={styles.given}>
                   {' '}
                   (du svarade ”{given}”{grade.verdict === 'almost' ? ', halv poäng' : ''})

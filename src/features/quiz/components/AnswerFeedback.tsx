@@ -13,14 +13,13 @@ const title: Record<Verdict, string> = {
 
 export function AnswerFeedback({ record }: { record: AnswerRecord }) {
   const { verdict } = record.grade;
-  const answerLang = record.question.promptLang === 'es' ? 'sv' : 'es';
 
   return (
     <Feedback tone={tone[verdict]} title={title[verdict]}>
       {verdict === 'almost' && <p>Kolla accenter och tecken. Så här stavas det:</p>}
       {verdict === 'wrong' && <p>Rätt svar:</p>}
       {verdict !== 'correct' && (
-        <p className={styles.correctAnswer} lang={answerLang}>
+        <p className={styles.correctAnswer} lang={record.question.to}>
           {display(record.question.answer)}
         </p>
       )}

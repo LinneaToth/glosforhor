@@ -47,7 +47,14 @@ Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan
 
 ## Förhör och rättning
 
-Varannan fråga är flerval (spanska → svenska) och varannan skrivs (svenska → spanska), i slumpad ordning.
+Varje glosa förhörs en gång per omgång, i slumpad ordning och med en slumpad frågetyp. Typerna fördelas jämnt:
+
+- flerval spanska → svenska
+- flerval svenska → spanska
+- skriv på spanska
+- skriv på svenska
+
+Gör man om förhöret får orden nya frågetyper.
 
 - Exakt rätt ger 1 poäng. Versaler och extra mellanslag räknas inte.
 - Saknas bara accenter eller tecken (á, ñ, ¿, komma) ger det ½ poäng, och appen visar rätt stavning.
@@ -59,3 +66,13 @@ Varannan fråga är flerval (spanska → svenska) och varannan skrivs (svenska �
 
 Varje push till `main` byggs och publiceras automatiskt via GitHub Actions till
 https://linneatoth.github.io/glosforhor/.
+
+## Tillgänglighet
+
+Målet är WCAG 2.2 AA.
+
+- Färgpar i `tokens.css` är kontrollerade för kontrast (≥ 4,5:1 för text, ≥ 3:1 för kanter och fokus), i både ljust och mörkt läge.
+- `src/test/a11y.test.tsx` kör axe-core på alla sidor i testsviten.
+- Allt går att göra med tangentbordet. Fokus flyttas till svarsfältet, till "Fortsätt" och till rubriken vid sidbyte.
+- Återkopplingen läses upp av skärmläsare (`aria-live`), och spanska ord har `lang="es"`.
+- Rörelser stängs av med `prefers-reduced-motion`.

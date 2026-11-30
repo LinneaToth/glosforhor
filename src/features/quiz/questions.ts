@@ -2,12 +2,27 @@ import type { Answer, WordPair } from '../weeks/types';
 import { display } from './answers';
 
 export type Random = () => number;
+export type Lang = 'es' | 'sv';
+export type QuestionKind = 'choice' | 'typed';
 
-interface BaseQuestion {
+export interface Variant {
+  kind: QuestionKind;
+  from: Lang;
+  to: Lang;
+}
+
+/** Alla sätt ett ord kan förhöras på. */
+export const VARIANTS: readonly Variant[] = [
+  { kind: 'choice', from: 'es', to: 'sv' },
+  { kind: 'choice', from: 'sv', to: 'es' },
+  { kind: 'typed', from: 'sv', to: 'es' },
+  { kind: 'typed', from: 'es', to: 'sv' },
+];
+
+interface BaseQuestion extends Variant {
   id: string;
   /** Det eleven ska översätta */
   prompt: string;
-  promptLang: 'es' | 'sv';
   answer: Answer;
   note?: string;
 }
@@ -34,41 +49,44 @@ export function shuffle<T>(items: readonly T[], random: Random = Math.random): T
   return result;
 }
 
+/** Fördelar frågetyperna jämnt över förhöret, i slumpad ordning. */
+function pickVariants(count: number, random: Random): Variant[] {
+  const offset = Math.floor(random() * VARIANTS.length);
+  const evenly = Array.from({ length: count }, (_, i) => VARIANTS[(i + offset) % VARIANTS.length]);
+  return shuffle(evenly, random);
+}
+
 /**
- * Bygger ett förhör: en fråga per glosa i slumpad ordning.
- * Varannan fråga är flerval (spanska → svenska), varannan skrivs (svenska → spanska),
- * så att eleven får öva på att stava på spanska.
+ * Bygger ett förhör: en fråga per glosa i slumpad ordning. Varje glosa får en
+ * slumpad frågetyp (flerval eller skriv, åt något av hållen), och typerna
+ * fördelas jämnt. Görs förhöret om blir det nya kombinationer.
  */
 export function buildQuestions(words: readonly WordPair[], random: Random = Math.random): Question[] {
-  const allSwedish = [...new Set(words.map((w) => display(w.sv)))];
+  const allDisplays: Record<Lang, string[]> = {
+    es: [...new Set(words.map((w) => display(w.es)))],
+    sv: [...new Set(words.map((w) => display(w.sv)))],
+  };
+  const variants = pickVariants(words.length, random);
 
   return shuffle(words, random).map((word, index): Question => {
-    const id = `${index}-${display(word.es)}`;
-
-    if (index % 2 === 0) {
-      const correct = display(word.sv);
-      const distractors = shuffle(
-        allSwedish.filter((sv) => sv !== correct),
-        random,
-      ).slice(0, OPTION_COUNT - 1);
-      return {
-        kind: 'choice',
-        id,
-        prompt: display(word.es),
-        promptLang: 'es',
-        answer: correct,
-        options: shuffle([correct, ...distractors], random),
-        note: word.note,
-      };
-    }
-
-    return {
-      kind: 'typed',
-      id,
-      prompt: display(word.sv),
-      promptLang: 'sv',
-      answer: word.es,
+    const variant = variants[index];
+    const base = {
+      id: `${index}-${display(word.es)}`,
+      from: variant.from,
+      to: variant.to,
+      prompt: display(word[variant.from]),
       note: word.note,
     };
+
+    if (variant.kind === 'typed') {
+      return { ...base, kind: 'typed', answer: word[variant.to] };
+    }
+
+    const correct = display(word[variant.to]);
+    const distractors = shuffle(
+      allDisplays[variant.to].filter((option) => option !== correct),
+      random,
+    ).slice(0, OPTION_COUNT - 1);
+    return { ...base, kind: 'choice', answer: correct, options: shuffle([correct, ...distractors], random) };
   });
 }
