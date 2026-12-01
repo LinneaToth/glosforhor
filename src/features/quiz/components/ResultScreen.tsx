@@ -2,7 +2,9 @@ import { useEffect, useRef } from 'react';
 import { Button, Card } from '../../../components/ui';
 import { display } from '../answers';
 import { formatPoints } from '../format';
+import type { Question } from '../questions';
 import type { AnswerRecord } from '../useQuiz';
+import { SayWord } from './SayWord';
 import styles from './Quiz.module.css';
 
 interface Props {
@@ -10,6 +12,11 @@ interface Props {
   answers: AnswerRecord[];
   score: number;
   onRestart: () => void;
+}
+
+/** Den spanska sidan av frågan, som eleven övar på att uttala. */
+function spanish(question: Question): { text: string; lang: 'es' } {
+  return { text: question.from === 'es' ? question.prompt : display(question.answer), lang: 'es' };
 }
 
 function message(ratio: number): string {
@@ -43,13 +50,16 @@ export function ResultScreen({ title, answers, score, onRestart }: Props) {
           <h2>Öva mer på</h2>
           <ul className={styles.review}>
             {toPractise.map(({ question, given, grade }) => (
-              <li key={question.id}>
-                <span lang={question.from}>{question.prompt}</span>
-                {' = '}
-                <strong lang={question.to}>{display(question.answer)}</strong>
-                <span className={styles.given}>
-                  {' '}
-                  (du svarade ”{given}”{grade.verdict === 'almost' ? ', halv poäng' : ''})
+              <li key={question.id} className={styles.reviewItem}>
+                <SayWord {...spanish(question)} />
+                <span>
+                  <span lang={question.from}>{question.prompt}</span>
+                  {' = '}
+                  <strong lang={question.to}>{display(question.answer)}</strong>
+                  <span className={styles.given}>
+                    {' '}
+                    (du svarade ”{given}”{grade.verdict === 'almost' ? ', halv poäng' : ''})
+                  </span>
                 </span>
               </li>
             ))}

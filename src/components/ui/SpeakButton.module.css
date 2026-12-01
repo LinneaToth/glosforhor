@@ -1,0 +1,25 @@
+.speak {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--tap-target-min);
+  block-size: var(--tap-target-min);
+  padding: 0;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-base) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.speak:hover {
+  background: var(--color-accent-subtle);
+}
+
+.speak:active {
+  transform: scale(0.94);
+}
