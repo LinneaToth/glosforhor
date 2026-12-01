@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react';
-import { Button, Card } from '../../../components/ui';
+import { useEffect, useRef, useState } from 'react';
+import { Button, Card, Feedback } from '../../../components/ui';
+import { HighScoreBadge } from '../../highScores/HighScoreBadge';
+import { beatsRecord, getHighScore, recordScore } from '../../highScores/highScores';
 import { display } from '../answers';
 import { formatPoints } from '../format';
 import type { AnswerRecord } from '../useQuiz';
 import styles from './Quiz.module.css';
 
 interface Props {
+  weekId: string;
   title: string;
   answers: AnswerRecord[];
   score: number;
@@ -19,12 +22,19 @@ function message(ratio: number): string {
   return 'Bra att du övar! Kör en gång till.';
 }
 
-export function ResultScreen({ title, answers, score, onRestart }: Props) {
+export function ResultScreen({ weekId, title, answers, score, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const total = answers.length;
   const toPractise = answers.filter((a) => a.grade.verdict !== 'correct');
 
+  // Rekordet som gällde innan försöket, läst en gång när resultatet visas.
+  const [previous] = useState(() => getHighScore(weekId));
+  const isNewRecord = beatsRecord(score, total, previous);
+
   useEffect(() => headingRef.current?.focus(), []);
+  useEffect(() => {
+    recordScore(weekId, score, total);
+  }, [weekId, score, total]);
 
   return (
     <>
@@ -36,6 +46,17 @@ export function ResultScreen({ title, answers, score, onRestart }: Props) {
           {formatPoints(score)} <span className={styles.scoreTotal}>av {total} poäng</span>
         </p>
         <p>{message(total ? score / total : 0)}</p>
+        {isNewRecord ? (
+          <Feedback tone="success" title="Nytt rekord! 🏆">
+            {previous && (
+              <p>
+                Förra rekordet var {formatPoints(previous.score)} av {previous.total} poäng.
+              </p>
+            )}
+          </Feedback>
+        ) : (
+          <HighScoreBadge highScore={previous} />
+        )}
       </Card>
 
       {toPractise.length > 0 && (

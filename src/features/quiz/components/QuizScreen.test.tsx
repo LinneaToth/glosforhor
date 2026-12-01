@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import type { WordPair } from '../../weeks/types';
 import { display } from '../answers';
+import { getHighScore, recordScore } from '../../highScores/highScores';
 import { formatPoints } from '../format';
+import { ResultScreen } from './ResultScreen';
 import { QuizScreen } from './QuizScreen';
 
 const words: WordPair[] = [
@@ -19,7 +21,7 @@ const sloppy = (text: string) => text.normalize('NFD').replace(/\p{M}|,/gu, '');
 describe('QuizScreen', () => {
   it('går igenom alla frågor med tangentbord och mus och visar resultatet', async () => {
     const user = userEvent.setup();
-    render(<QuizScreen title="Vecka 49" words={words} />);
+    render(<QuizScreen weekId="2026-v49" title="Vecka 49" words={words} />);
 
     let expectedScore = 0;
     for (let i = 0; i < words.length; i++) {
@@ -49,5 +51,20 @@ describe('QuizScreen', () => {
 
     expect(screen.getByRole('heading', { name: 'Vecka 49: resultat' })).toHaveFocus();
     expect(screen.getByText(formatPoints(expectedScore))).toBeInTheDocument();
+    expect(screen.getByText('Nytt rekord! 🏆')).toBeInTheDocument();
+    expect(getHighScore('2026-v49')).toMatchObject({ score: expectedScore, total: words.length });
+  });
+});
+
+describe('ResultScreen och rekord', () => {
+  const renderResult = (score: number) =>
+    render(<ResultScreen weekId="2026-v49" title="Vecka 49" answers={[]} score={score} onRestart={() => {}} />);
+
+  it('visar det gamla rekordet när försöket inte slår det', () => {
+    recordScore('2026-v49', 0, 4);
+    // answers=[] ger total 0, som aldrig blir rekord
+    renderResult(0);
+    expect(screen.queryByText(/Nytt rekord/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Ditt rekord: 0 av 4 poäng/)).toBeInTheDocument();
   });
 });

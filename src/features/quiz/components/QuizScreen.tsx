@@ -10,11 +10,13 @@ import { TypedAnswer } from './TypedAnswer';
 import styles from './Quiz.module.css';
 
 interface Props {
+  /** Veckans id, t.ex. 2026-v49. Används som nyckel för rekordet. */
+  weekId: string;
   title: string;
   words: readonly WordPair[];
 }
 
-export function QuizScreen({ title, words }: Props) {
+export function QuizScreen({ weekId, title, words }: Props) {
   const quiz = useQuiz(words);
   const cardRef = useRef<HTMLElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
@@ -32,7 +34,7 @@ export function QuizScreen({ title, words }: Props) {
   }, [quiz.pending, quiz.position]);
 
   if (quiz.done) {
-    return <ResultScreen title={title} answers={quiz.answers} score={quiz.score} onRestart={quiz.restart} />;
+    return <ResultScreen weekId={weekId} title={title} answers={quiz.answers} score={quiz.score} onRestart={quiz.restart} />;
   }
 
   const { question, pending } = quiz;
