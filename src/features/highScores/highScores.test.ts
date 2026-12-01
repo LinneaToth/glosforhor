@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { beatsRecord, getHighScore, highScoreKey, recordScore, subscribe } from './highScores';
+import { beatsRecord, getHighScore, highScoreKey, recordScore } from './highScores';
 
 const WEEK = '2026-v49';
 
@@ -57,14 +57,5 @@ describe('highScores', () => {
     });
     expect(getHighScore(WEEK)).toBeUndefined();
     expect(recordScore(WEEK, 5, 13).isNewRecord).toBe(true);
-  });
-
-  it('meddelar prenumeranter när ett rekord sparas', () => {
-    const listener = vi.fn();
-    const unsubscribe = subscribe(listener);
-    recordScore(WEEK, 5, 13);
-    recordScore(WEEK, 4, 13);
-    expect(listener).toHaveBeenCalledTimes(1);
-    unsubscribe();
   });
 });

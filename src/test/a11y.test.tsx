@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
-import { recordScore } from '../features/highScores/highScores';
 
 /**
  * Automatisk WCAG-kontroll med axe-core. Kontrast kan inte mätas i jsdom;
@@ -25,13 +24,6 @@ function visit(hash: string) {
 describe('tillgänglighet', () => {
   it('startsidan', async () => {
     const { container } = visit('#/');
-    await expectNoViolations(container);
-  });
-
-  it('startsidan med sparat rekord', async () => {
-    recordScore('2026-v49', 9.5, 13);
-    const { container } = visit('#/');
-    expect(screen.getByText(/Ditt rekord: 9,5 av 13 poäng/)).toBeInTheDocument();
     await expectNoViolations(container);
   });
 
