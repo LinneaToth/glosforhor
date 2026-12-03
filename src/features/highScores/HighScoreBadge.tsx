@@ -10,7 +10,7 @@ interface Props {
   className?: string;
 }
 
-/** "🏆 Ditt rekord: 9,5 av 13 poäng". Visar inget om rekord saknas. */
+/** På resultatsidan: "🏆 Ditt rekord: 9,5 av 13 poäng". Visar inget om rekord saknas. */
 export function HighScoreBadge({ highScore, label = 'Ditt rekord', className }: Props) {
   if (!highScore) return null;
   return (

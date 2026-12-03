@@ -16,7 +16,6 @@ export interface RecordOutcome {
 }
 
 const KEY_PREFIX = 'glosforhor:highscore:';
-const listeners = new Set<() => void>();
 
 export const highScoreKey = (weekId: string) => KEY_PREFIX + weekId;
 
@@ -33,12 +32,8 @@ export function parseHighScore(raw: string | null): HighScore | undefined {
   }
 }
 
-export function readHighScoreRaw(weekId: string): string | null {
-  return readItem(highScoreKey(weekId));
-}
-
 export function getHighScore(weekId: string): HighScore | undefined {
-  return parseHighScore(readHighScoreRaw(weekId));
+  return parseHighScore(readItem(highScoreKey(weekId)));
 }
 
 /**
@@ -61,23 +56,6 @@ export function recordScore(weekId: string, score: number, total: number, now = 
   }
 
   const best: HighScore = { score, total, achievedAt: now.toISOString() };
-  if (writeItem(highScoreKey(weekId), JSON.stringify(best))) notify();
+  writeItem(highScoreKey(weekId), JSON.stringify(best));
   return { best, previous, isNewRecord: true };
-}
-
-function notify() {
-  listeners.forEach((listener) => listener());
-}
-
-/** För useSyncExternalStore: lyssnar på ändringar i den här fliken och i andra flikar. */
-export function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key.startsWith(KEY_PREFIX)) listener();
-  };
-  window.addEventListener('storage', onStorage);
-  return () => {
-    listeners.delete(listener);
-    window.removeEventListener('storage', onStorage);
-  };
 }
