@@ -5,3 +5,4 @@ export { OptionButton, type OptionButtonProps, type OptionState } from './Option
 export { ProgressBar, type ProgressBarProps } from './ProgressBar';
 export { TextField, type TextFieldProps } from './TextField';
 export { SpeakButton, type SpeakButtonProps } from './SpeakButton';
+export { SpanishFlag, type SpanishFlagProps } from './SpanishFlag';

@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { paths, type Route } from '../../lib/router';
+import { SpanishFlag } from '../ui';
 import styles from './AppShell.module.css';
 
 export interface AppShellProps {
@@ -20,9 +21,7 @@ export function AppShell({ route, children }: AppShellProps) {
       </a>
       <header className={styles.header}>
         <a href={paths.home()} className={styles.brand}>
-          <span className={styles.logo} aria-hidden="true">
-            🌲
-          </span>
+          <SpanishFlag className={styles.logo} />
           <span className={styles.title}>Glosförhör</span>
         </a>
         <nav aria-label="Huvudmeny">
