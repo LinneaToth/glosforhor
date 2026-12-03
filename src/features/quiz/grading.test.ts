@@ -25,3 +25,10 @@ describe('grade', () => {
     expect(grade('   ', 'que').verdict).toBe('wrong');
   });
 });
+
+describe('grade, siffror', () => {
+  it('ger halv poäng för dieciseis utan accent', () => {
+    expect(grade('dieciséis', 'dieciséis').verdict).toBe('correct');
+    expect(grade('dieciseis', 'dieciséis')).toEqual({ verdict: 'almost', points: 0.5 });
+  });
+});

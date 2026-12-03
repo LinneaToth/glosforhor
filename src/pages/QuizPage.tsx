@@ -11,7 +11,7 @@ export function QuizPage({ weekId }: { weekId: string }) {
   const title = weekTitle(week);
   return (
     <Page title={title}>
-      <QuizScreen key={weekId} weekId={weekId} title={title} words={week.words} />
+      <QuizScreen key={weekId} weekId={weekId} title={title} words={week.words} answerIn={week.answerIn} />
     </Page>
   );
 }

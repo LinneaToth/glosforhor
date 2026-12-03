@@ -69,7 +69,7 @@
 }
 
 .logo {
-  font-size: var(--font-size-xl);
+  height: var(--font-size-xl);
 }
 
 .title {

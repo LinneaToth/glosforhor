@@ -52,10 +52,20 @@ export function shuffle<T>(items: readonly T[], random: Random = Math.random): T
   return result;
 }
 
+export interface QuizOptions {
+  /** Bara frågor som besvaras på detta språk. Utelämnat = båda hållen. */
+  answerIn?: Lang;
+}
+
+/** Frågetyperna som används med givna inställningar. */
+export function variantsFor({ answerIn }: QuizOptions = {}): readonly Variant[] {
+  return answerIn ? VARIANTS.filter((v) => v.to === answerIn) : VARIANTS;
+}
+
 /** Fördelar frågetyperna jämnt över förhöret, i slumpad ordning. */
-function pickVariants(count: number, random: Random): Variant[] {
-  const offset = Math.floor(random() * VARIANTS.length);
-  const evenly = Array.from({ length: count }, (_, i) => VARIANTS[(i + offset) % VARIANTS.length]);
+function pickVariants(count: number, variants: readonly Variant[], random: Random): Variant[] {
+  const offset = Math.floor(random() * variants.length);
+  const evenly = Array.from({ length: count }, (_, i) => variants[(i + offset) % variants.length]);
   return shuffle(evenly, random);
 }
 
@@ -63,13 +73,18 @@ function pickVariants(count: number, random: Random): Variant[] {
  * Bygger ett förhör: en fråga per glosa i slumpad ordning. Varje glosa får en
  * slumpad frågetyp (flerval eller skriv, åt något av hållen), och typerna
  * fördelas jämnt. Görs förhöret om blir det nya kombinationer.
+ * Med `answerIn` frågas bara åt ett håll.
  */
-export function buildQuestions(words: readonly WordPair[], random: Random = Math.random): Question[] {
+export function buildQuestions(
+  words: readonly WordPair[],
+  options: QuizOptions = {},
+  random: Random = Math.random,
+): Question[] {
   const allDisplays: Record<Lang, string[]> = {
     es: [...new Set(words.map((w) => display(w.es)))],
     sv: [...new Set(words.map((w) => display(w.sv)))],
   };
-  const variants = pickVariants(words.length, random);
+  const variants = pickVariants(words.length, variantsFor(options), random);
 
   return shuffle(words, random).map((word, index): Question => {
     const variant = variants[index];

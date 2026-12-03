@@ -1,0 +1,17 @@
+{
+  "year": 2026,
+  "week": 50,
+  "testDate": "2026-12-10",
+  "answerIn": "es",
+  "words": [
+    { "es": "doce", "sv": "tolv" },
+    { "es": "trece", "sv": "tretton" },
+    { "es": "catorce", "sv": "fjorton" },
+    { "es": "quince", "sv": "femton" },
+    { "es": "dieciséis", "sv": "sexton" },
+    { "es": "diecisiete", "sv": "sjutton" },
+    { "es": "dieciocho", "sv": "arton" },
+    { "es": "diecinueve", "sv": "nitton" },
+    { "es": "veinte", "sv": "tjugo" }
+  ]
+}

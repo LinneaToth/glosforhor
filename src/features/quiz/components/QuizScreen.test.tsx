@@ -56,6 +56,22 @@ describe('QuizScreen', () => {
   });
 });
 
+describe('QuizScreen med svar på spanska', () => {
+  it('frågar på svenska och visar det spanska ordet efter rätt svar', async () => {
+    const user = userEvent.setup();
+    render(<QuizScreen weekId="2026-v50" title="Vecka 50" words={[{ es: 'dieciséis', sv: 'sexton' }]} answerIn="es" />);
+
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('sexton');
+    const textbox = screen.queryByRole('textbox');
+    if (textbox) await user.type(textbox, 'dieciséis{Enter}');
+    else await user.click(screen.getByRole('button', { name: 'dieciséis' }));
+
+    expect(screen.getByText('Rätt!')).toBeInTheDocument();
+    expect(screen.getByText('Så här låter det:')).toBeInTheDocument();
+    expect(screen.getByText('dieciséis', { selector: 'p' })).toHaveAttribute('lang', 'es');
+  });
+});
+
 describe('ResultScreen och rekord', () => {
   const renderResult = (score: number) =>
     render(<ResultScreen weekId="2026-v49" title="Vecka 49" answers={[]} score={score} onRestart={() => {}} />);
