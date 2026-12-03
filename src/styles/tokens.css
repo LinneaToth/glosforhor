@@ -113,6 +113,10 @@
 
   --color-progress-track: var(--palette-snow-100);
   --color-progress-fill: var(--palette-spruce-600);
+
+  /* Spanska flaggans officiella färger, samma i ljust och mörkt läge. */
+  --color-flag-es-red: #aa151b;
+  --color-flag-es-yellow: #f1bf00;
 }
 
 /* ---------- Semantiska tokens: mörkt läge (vinternatt) ---------- */
