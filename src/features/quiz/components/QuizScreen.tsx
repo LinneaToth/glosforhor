@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Button, Card, ProgressBar } from '../../../components/ui';
 import type { WordPair } from '../../weeks/types';
+import type { QuizOptions } from '../questions';
 import { useQuiz } from '../useQuiz';
 import { AnswerFeedback } from './AnswerFeedback';
 import { ChoiceAnswer } from './ChoiceAnswer';
@@ -9,15 +10,15 @@ import { ResultScreen } from './ResultScreen';
 import { TypedAnswer } from './TypedAnswer';
 import styles from './Quiz.module.css';
 
-interface Props {
+interface Props extends QuizOptions {
   /** Veckans id, t.ex. 2026-v49. Används som nyckel för rekordet. */
   weekId: string;
   title: string;
   words: readonly WordPair[];
 }
 
-export function QuizScreen({ weekId, title, words }: Props) {
-  const quiz = useQuiz(words);
+export function QuizScreen({ weekId, title, words, answerIn }: Props) {
+  const quiz = useQuiz(words, { answerIn });
   const cardRef = useRef<HTMLElement>(null);
   const continueRef = useRef<HTMLButtonElement>(null);
   const isFirst = useRef(true);

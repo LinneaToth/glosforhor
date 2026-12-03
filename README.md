@@ -48,6 +48,7 @@ Lägg till en fil i `src/data/weeks/`, t.ex. `2026-v50.json`. Den senaste veckan
 
 `es`/`sv` kan vara en sträng eller en lista. Alla värden visas, och vilket som helst godtas.
 `testDate` (valfritt) är dagen för förhöret i skolan. Den visas på startsidan och i arkivet.
+`answerIn` (valfritt, `"es"` eller `"sv"`) gör att eleven bara svarar på det språket, t.ex. `"es"` = frågan alltid på svenska och svaret på spanska. Då visas och läses det spanska ordet upp efter svaret i stället för i frågan. Utelämnat = båda hållen.
 `accept` listar fler svar som ger full poäng i skrivfrågor men inte visas (t.ex. uno och un för una). De blir aldrig egna flervalsalternativ, så ett flerval har alltid exakt ett rätt svar.
 
 ## Förhör och rättning

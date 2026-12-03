@@ -14,12 +14,15 @@ const title: Record<Verdict, string> = {
 
 export function AnswerFeedback({ record }: { record: AnswerRecord }) {
   const { verdict } = record.grade;
+  // Var frågan på svenska har eleven inte hört det spanska ordet än: visa och läs upp det även vid rätt svar.
+  const showAnswer = verdict !== 'correct' || record.question.from !== 'es';
 
   return (
     <Feedback tone={tone[verdict]} title={title[verdict]}>
       {verdict === 'almost' && <p>Kolla accenter och tecken. Så här stavas det:</p>}
       {verdict === 'wrong' && <p>Rätt svar:</p>}
-      {verdict !== 'correct' && (
+      {verdict === 'correct' && showAnswer && <p>Så här låter det:</p>}
+      {showAnswer && (
         <div className={styles.wordRow}>
           <p className={styles.correctAnswer} lang={record.question.to}>
             {display(record.question.answer)}

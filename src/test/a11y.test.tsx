@@ -4,6 +4,7 @@ import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import App from '../App';
 import { recordScore } from '../features/highScores/highScores';
+import { latestWeek, weekId } from '../features/weeks/weeks';
 
 /**
  * Automatisk WCAG-kontroll med axe-core. Kontrast kan inte mätas i jsdom;
@@ -29,9 +30,10 @@ describe('tillgänglighet', () => {
   });
 
   it('startsidan med sparat rekord', async () => {
-    recordScore('2026-v49', 9.5, 13);
+    const latest = latestWeek()!;
+    recordScore(weekId(latest), 5.5, latest.words.length);
     const { container } = visit('#/');
-    expect(screen.getByText(/Ditt rekord: 9,5 av 13 poäng/)).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`Ditt rekord: 5,5 av ${latest.words.length} poäng`))).toBeInTheDocument();
     await expectNoViolations(container);
   });
 

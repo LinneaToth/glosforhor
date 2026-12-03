@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useReducer } from 'react';
 import type { WordPair } from '../weeks/types';
 import { grade, POINTS, type Grade } from './grading';
-import { buildQuestions, type Question } from './questions';
+import { buildQuestions, type Question, type QuizOptions } from './questions';
 
 export interface AnswerRecord {
   question: Question;
@@ -44,12 +44,15 @@ function reducer(state: State, action: Action): State {
   }
 }
 
-export function useQuiz(words: readonly WordPair[]) {
-  const [state, dispatch] = useReducer(reducer, words, (w) => init(buildQuestions(w)));
+export function useQuiz(words: readonly WordPair[], { answerIn }: QuizOptions = {}) {
+  const [state, dispatch] = useReducer(reducer, words, (w) => init(buildQuestions(w, { answerIn })));
 
   const answer = useCallback((given: string) => dispatch({ type: 'answer', given }), []);
   const next = useCallback(() => dispatch({ type: 'next' }), []);
-  const restart = useCallback(() => dispatch({ type: 'restart', questions: buildQuestions(words) }), [words]);
+  const restart = useCallback(
+    () => dispatch({ type: 'restart', questions: buildQuestions(words, { answerIn }) }),
+    [words, answerIn],
+  );
 
   const score = useMemo(() => state.answers.reduce((sum, a) => sum + a.grade.points, 0), [state.answers]);
 

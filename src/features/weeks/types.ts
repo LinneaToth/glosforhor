@@ -21,5 +21,10 @@ export interface Week {
   week: number;
   /** Datum för förhöret i skolan, ÅÅÅÅ-MM-DD */
   testDate?: string;
+  /**
+   * Språket eleven ska svara på. Utelämnat = båda hållen (standard).
+   * Ex: "es" = frågan alltid på svenska, svaret på spanska.
+   */
+  answerIn?: 'es' | 'sv';
   words: WordPair[];
 }

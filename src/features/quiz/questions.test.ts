@@ -93,3 +93,17 @@ describe('alternativa svar', () => {
     }
   });
 });
+
+describe('buildQuestions med answerIn', () => {
+  it('frågar bara på svenska och låter eleven svara på spanska', () => {
+    const questions = buildQuestions(words, { answerIn: 'es' });
+    expect(questions).toHaveLength(words.length);
+    for (const q of questions) {
+      expect(q.from).toBe('sv');
+      expect(q.to).toBe('es');
+    }
+    const kinds = questions.map((q) => q.kind);
+    expect(kinds.filter((k) => k === 'choice')).toHaveLength(words.length / 2);
+    expect(kinds.filter((k) => k === 'typed')).toHaveLength(words.length / 2);
+  });
+});
