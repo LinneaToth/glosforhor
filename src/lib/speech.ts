@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react';
+import { chimeRemaining } from './sound';
 
 /**
  * Talsyntes med webbläsarens inbyggda Web Speech API. Språket sätts alltid
@@ -64,7 +65,10 @@ export function useSpeech(lang: string): Speech {
         utterance.lang = voice.lang || lang;
         utterance.voice = voice;
         utterance.rate = 0.9; // lite långsammare, för den som lär sig
-        s.speak(utterance);
+        // Pling först: låter ett pling fortfarande väntar uppläsningen tills det tystnat.
+        const wait = chimeRemaining();
+        if (wait > 0) setTimeout(() => s.speak(utterance), wait);
+        else s.speak(utterance);
       },
     }),
     [voice, lang],

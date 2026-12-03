@@ -66,6 +66,8 @@ Gör man om förhöret får orden nya frågetyper.
 - Saknas bara accenter eller tecken (á, ñ, ¿, komma) ger det ½ poäng, och appen visar rätt stavning.
 - Annars 0 poäng.
 
+**Ljud:** Rätt svar ger ett kort pling med två stigande toner, halvrätt en enda lägre ton och fel svar inget ljud. Ljudet genereras med Web Audio (`src/lib/sound.ts`), så det behövs ingen ljudfil. Trycker eleven på högtalaren medan det plingar väntar uppläsningen tills plinget tystnat.
+
 **Tokens:** Komponenter använder bara semantiska tokens (`--color-primary`, `--space-4` …), aldrig råa färgvärden. Paletten kommer från nordisk vinterskog: gran, snö, björknäver, frost, lingon och lyktsken. Alla text- och bakgrundspar klarar WCAG AA.
 
 ## Publicering
